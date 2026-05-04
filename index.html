@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Overlay for mobile -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+ 
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    <span class="logo-text">TeamFlow</span>
+  </div>
+ 
+  <nav class="sidebar-nav">
+    <div class="nav-label">Main</div>
+    <button class="nav-item active" onclick="setActive(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-item" onclick="setActive(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      Projects
+    </button>
+    <button class="nav-item" onclick="setActive(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Team
+    </button>
+    <button class="nav-item" onclick="setActive(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Calendar
+    </button>
+ 
+    <div class="nav-label">Insights</div>
+    <button class="nav-item" onclick="setActive(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Analytics
+    </button>
+    <button class="nav-item" onclick="setActive(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      Settings
+    </button>
+  </nav>
+ 
+  <div class="sidebar-bottom">
+    <div class="user-card">
+      <div class="avatar">S</div>
+      <div class="user-info">
+        <div class="user-name">Saman</div>
+        <div class="user-role">Frontend Dev</div>
+      </div>
+    </div>
+  </div>
+</aside>
+ 
+<!-- MAIN -->
+<main class="main">
+ 
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <button class="hamburger" onclick="openSidebar()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="topbar-greeting">
+      <h1 id="greeting-text">Good morning, Saman 👋</h1>
+      <p id="date-text">Loading date...</p>
+    </div>
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search tasks...">
+    </div>
+    <div class="notif-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="notif-dot"></span>
+    </div>
+  </div>
+ 
+  <!-- CONTENT -->
+  <div class="content">
+ 
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card highlight">
+        <div class="stat-header">
+          <div class="stat-icon white-trans">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="stat-badge white" id="projects-badge">+3 new</span>
+        </div>
+        <div class="stat-value" id="projects-count">8</div>
+        <div class="stat-label">Active Projects</div>
+      </div>
+ 
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <span class="stat-badge up" id="tasks-badge">↑ 12%</span>
+        </div>
+        <div class="stat-value" id="tasks-count">0</div>
+        <div class="stat-label">Total Tasks</div>
+      </div>
+ 
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <span class="stat-badge up">↑ 2</span>
+        </div>
+        <div class="stat-value" id="members-count">4</div>
+        <div class="stat-label">Team Members</div>
+      </div>
+ 
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <span class="stat-badge down">2 late</span>
+        </div>
+        <div class="stat-value" id="done-count">0</div>
+        <div class="stat-label">Completed Tasks</div>
+      </div>
+    </div>
+ 
+    <!-- MAIN GRID -->
+    <div class="main-grid">
+ 
+      <!-- TASKS CARD -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">My Tasks</div>
+            <div class="card-sub" id="task-meta">0 tasks · 0 done</div>
+          </div>
+          <button class="card-action" onclick="clearDone()">Clear done</button>
+        </div>
+        <div class="task-input-row">
+          <input type="text" class="task-input" id="task-input" placeholder="Add a new task... (Enter to add)" onkeydown="if(event.key==='Enter') addTask()">
+          <select id="task-tag-sel" style="background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:8px 10px;font-size:.8rem;font-family:inherit;outline:none;color:var(--gray-600);cursor:pointer;">
+            <option value="dev">Dev</option>
+            <option value="design">Design</option>
+            <option value="review">Review</option>
+          </select>
+          <button class="add-btn" onclick="addTask()">+ Add</button>
+        </div>
+        <div class="task-list" id="task-list"></div>
+      </div>
+ 
+      <!-- PROJECT PROGRESS -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Project Progress</div>
+            <div class="card-sub">4 active this week</div>
+          </div>
+        </div>
+        <div class="project-list" id="project-list"></div>
+      </div>
+    </div>
+ 
+    <!-- BOTTOM GRID -->
+    <div class="bottom-grid">
+ 
+      <!-- TEAM -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Team Members</div>
+            <div class="card-sub" id="team-meta">4 members</div>
+          </div>
+          <button class="card-action" onclick="showAddMember()">+ Add</button>
+        </div>
+        <div class="team-list" id="team-list"></div>
+        <button class="add-member-btn" onclick="showAddMember()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Invite a team member
+        </button>
+      </div>
+ 
+      <!-- WEEKLY ACTIVITY (Bar Chart) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Weekly Activity</div>
+            <div class="card-sub">Tasks completed vs added</div>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--blue-500)"></div>Completed</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--blue-100)"></div>Added</div>
+        </div>
+        <div class="chart-area">
+          <div class="chart-bars">
+            <div class="chart-bar-group"><div class="bar primary" style="height:55%"></div><div class="bar secondary" style="height:70%"></div></div>
+            <div class="chart-bar-group"><div class="bar primary" style="height:80%"></div><div class="bar secondary" style="height:90%"></div></div>
+            <div class="chart-bar-group"><div class="bar primary" style="height:40%"></div><div class="bar secondary" style="height:55%"></div></div>
+            <div class="chart-bar-group"><div class="bar primary" style="height:95%"></div><div class="bar secondary" style="height:100%"></div></div>
+            <div class="chart-bar-group"><div class="bar primary" style="height:65%"></div><div class="bar secondary" style="height:75%"></div></div>
+            <div class="chart-bar-group"><div class="bar primary" style="height:50%"></div><div class="bar secondary" style="height:60%"></div></div>
+            <div class="chart-bar-group"><div class="bar primary" style="height:30%"></div><div class="bar secondary" style="height:40%"></div></div>
+          </div>
+        </div>
+        <div class="chart-labels">
+          <div class="chart-label">Mon</div>
+          <div class="chart-label">Tue</div>
+          <div class="chart-label">Wed</div>
+          <div class="chart-label">Thu</div>
+          <div class="chart-label">Fri</div>
+          <div class="chart-label">Sat</div>
+          <div class="chart-label">Sun</div>
+        </div>
+      </div>
+    </div>
+ 
+  </div><!-- /content -->
+</main>
+ 
+<!-- ADD MEMBER MODAL -->
+<div class="modal-backdrop" id="member-modal">
+  <div class="modal">
+    <h3>Add Team Member</h3>
+    <div class="modal-field">
+      <label>Full Name</label>
+      <input type="text" id="m-name" placeholder="e.g. Ali Hassan">
+    </div>
+    <div class="modal-field">
+      <label>Role</label>
+      <input type="text" id="m-role" placeholder="e.g. UI Designer">
+    </div>
+    <div class="modal-field">
+      <label>Status</label>
+      <select id="m-status">
+        <option value="active">Active</option>
+        <option value="busy">Busy</option>
+        <option value="idle">Idle</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="hideModal()">Cancel</button>
+      <button class="btn-confirm" onclick="addMember()">Add Member</button>
+    </div>
+  </div>
+</div>
+ 
+
+    <script src="script.js"></script>
+</body>
+</html>
